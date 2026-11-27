@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern Drift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <header class="hud" aria-label="Game status">
+      <div class="stat"><span>Chamber</span><b id="hLevel">1</b></div>
+      <div class="stat"><span>Score</span><b id="hScore">0</b></div>
+      <div class="stat"><span>Best</span><b id="hHi">0</b></div>
+      <div class="stat"><span>Lives</span><b id="hLives">3</b></div>
+      <div class="stat"><span>Shards</span><b id="hShards">0/5</b></div>
+      <div class="stat"><span>Time</span><b id="hTime">90</b></div>
+      <div class="stat"><span>Combo</span><b id="hCombo">x1</b></div>
+    </header>
+
+    <div class="bars">
+      <label>Flame <div class="bar"><i id="flameBar"></i></div></label>
+      <label>Dash <div class="bar dash"><i id="dashBar"></i></div></label>
+    </div>
+
+    <div class="stage-wrap">
+      <svg id="stage" viewBox="0 0 800 500" role="img" aria-label="Cave chamber">
+        <defs>
+          <radialGradient id="fade">
+            <stop offset="0" stop-color="#000"/>
+            <stop offset="0.65" stop-color="#000"/>
+            <stop offset="1" stop-color="#fff"/>
+          </radialGradient>
+          <mask id="dark" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="500">
+            <rect width="800" height="500" fill="#fff"/>
+            <circle id="hole" cx="40" cy="250" r="150" fill="url(#fade)"/>
+          </mask>
+        </defs>
+        <rect width="800" height="500" fill="#1a1333"/>
+        <g id="world"></g>
+        <rect id="shroud" width="800" height="500" fill="#05030d" opacity="0.97" mask="url(#dark)"/>
+      </svg>
+
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <h1 id="ovTitle">Lantern Drift</h1>
+          <div id="ovBody"></div>
+          <button id="ovBtn" type="button">Start</button>
+        </div>
+      </div>
+
+      <button id="dashBtn" class="dash-btn" type="button" aria-label="Dash">Dash</button>
+    </div>
+
+    <p class="hint">Move: arrow keys or WASD &nbsp;|&nbsp; Dash: Space &nbsp;|&nbsp; Pause: P &nbsp;|&nbsp; Restart chamber (costs a life): R</p>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
